@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection Result</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; margin: 0; padding: 40px; }
+        .container { background-color: white; max-width: 1400px; margin: auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #333; }
+        .main-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .content-item {
+            flex-basis: 45%;
+            min-width: 500px;
+            text-align: center;
+        }
+        .content-item video, .content-item img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: #000;
+        }
+        .results-summary { text-align: center; border: 1px solid #ddd; border-radius: 5px; padding: 20px; margin-top: 20px; }
+        .results-summary h3 { margin-top: 0; }
+        .prediction-real { color: #28a745; font-weight: bold; font-size: 24px;}
+        .prediction-fake { color: #dc3545; font-weight: bold; font-size: 24px;}
+        .back-link { display: block; text-align: center; margin-top: 30px; text-decoration: none; background-color: #007bff; color: white; padding: 12px 25px; border-radius: 5px; max-width: 200px; margin-left: auto; margin-right: auto; }
+        .back-link:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Complete</h1>
+
+        {% if results %}
+        <div class="results-summary">
+            <h3>Overall Prediction</h3>
+            <p class="{% if results.overall_prediction == 'Fake' %}prediction-fake{% else %}prediction-real{% endif %}">
+                {{ results.overall_prediction }} (Confidence: {{ results.confidence }})
+            </p>
+        </div>
+        {% endif %}
+        
+        <div class="main-content">
+            <!-- Grad-CAM Video Player -->
+            <div class="content-item">
+                <h2>Processed Video (Original vs. Grad-CAM)</h2>
+                <video controls autoplay loop muted>
+                    <source src="{{ url_for('static', filename=gradcam_file) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <!-- LIME Video Player -->
+            <div class="content-item">
+                <h2>LIME Explanation Video</h2>
+                <video controls autoplay loop muted>
+                    <source src="{{ url_for('static', filename=lime_file) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">Analyze Another File</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Flask Web Framework
+Flask==2.3.3
+
+# Core Deep Learning Libraries (GPU Version for T4 on CUDA 11.8)
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# Model and Image Libraries
+timm==0.9.12
+Pillow==10.1.0
+opencv-python-headless==4.8.1.78
+numpy==1.26.2
+
+# Explainability (XAI) Libraries
+lime==0.2.0.1
+grad-cam
+scikit-image==0.22.0
+
+# Face Detection
+mediapipe==0.10.7
+
+# Plotting
+matplotlib==3.8.2
+
+flask ngrok

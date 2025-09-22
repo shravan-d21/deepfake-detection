@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; margin: 0; padding: 40px; text-align: center; }
+        .container { background-color: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        p { color: #666; }
+        .upload-form { margin-top: 20px; }
+        input[type="file"] { border: 2px dashed #ddd; padding: 20px; border-radius: 5px; display: block; width: calc(100% - 44px); margin: auto; }
+        input[type="submit"] { background-color: #007bff; color: white; border: none; padding: 12px 25px; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+        input[type="submit"]:hover { background-color: #0056b3; }
+        .flash { padding: 10px; margin-top: 20px; border-radius: 5px; color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        .note { font-size: 12px; color: #888; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Deepfake Detection System</h1>
+        <p>Upload an image (JPG, PNG) or a video (MP4) to detect manipulation.</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <input type="submit" value="Analyze">
+        </form>
+        <!-- ADDED NOTE FOR USER EXPECTATION MANAGEMENT -->
+        <p class="note">Note: Analysis may take up to a minute on CPU, especially for the first request. Please be patient.</p>
+    </div>
+</body>
+</html>

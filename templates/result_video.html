@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f9; }
+        .container { margin-top: 30px; }
+        .result-header { margin-bottom: 20px; }
+        h1 { color: #5c67f2; }
+        .prediction { font-size: 24px; font-weight: bold; }
+        .prediction.fake { color: #d9534f; }
+        .prediction.real { color: #5cb85c; }
+        .video-container, .xai-container { margin-top: 20px; display: inline-block; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        video, img { max-width: 90%; border-radius: 5px; }
+        a { display: inline-block; margin-top: 30px; text-decoration: none; background: #5c67f2; color: white; padding: 10px 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="result-header">
+            <h1>Analysis Complete</h1>
+            <p class="prediction {{ 'fake' if results.overall_prediction == 'Fake' else 'real' }}">
+                Overall Prediction: {{ results.overall_prediction }}
+            </p>
+            <p>Fake Frame Percentage: {{ results.fake_percentage }}</p>
+        </div>
+        <div class="video-container">
+            <h3>Processed Video (Original | Grad-CAM)</h3>
+            <video controls width="900">
+                <source src="{{ url_for('static', filename='uploads/' + results.processed_video_file) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="xai-container">
+            <h3>LIME Explanation (from a sample frame)</h3>
+            <img src="{{ url_for('static', filename='uploads/' + results.lime_file) }}" alt="LIME Explanation">
+        </div>
+        <br>
+        <a href="{{ url_for('index') }}">Analyze Another File</a>
+    </div>
+</body>
+</html>
